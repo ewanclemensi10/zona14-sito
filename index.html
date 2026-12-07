@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZONA 14</title>
 <meta name="claude:search" content="Sito web di ZONA 14 (Z14), media di calcio con account italiano e versione internazionale Z14 GLOBAL. Presenta i format del brand: podcast, documentari Player Stories e storie raccontate, con le notizie e i canali social. Stile editoriale sportivo, blu notte e blu elettrico, con un campo da calcio diviso in 18 zone e la zona 14 evidenziata.">
-<meta name="description" content="ZONA 14: notizie, interviste, podcast e documentari sul calcio. Z14 per l'Italia, Z14 GLOBAL per il mondo.">
-<meta property="og:title" content="ZONA 14 – Il calcio visto da Zona 14">
-<meta property="og:description" content="Notizie, interviste, podcast e documentari sul calcio. Z14 per l'Italia, Z14 GLOBAL per il mondo.">
+<meta name="description" content="ZONA 14: football news, interviews, podcasts and documentaries. Z14 GLOBAL for the world, Z14 for Italy.">
+<meta property="og:title" content="ZONA 14 – Football seen from Zone 14">
+<meta property="og:description" content="Football news, interviews, podcasts and documentaries. Z14 GLOBAL for the world, Z14 for Italy.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#070b1a">
 <meta name="author" content="ZONA 14">
@@ -70,8 +70,8 @@ a{color:inherit}
       <a href="#contatti" data-it="Contatti" data-en="Contact">Contatti</a>
     </div>
     <div class="lang" role="group" aria-label="Lingua">
-      <button id="l-it" aria-pressed="true">IT</button>
-      <button id="l-en" aria-pressed="false">EN</button>
+      <button id="l-en" aria-pressed="true">EN</button>
+      <button id="l-it" aria-pressed="false">IT</button>
     </div>
   </div>
 </nav>
@@ -324,7 +324,7 @@ const news=[
      "Next up is the Champions League: Club Brugge visit the Maradona. De Bruyne is expected to be available, Neres is not."]}
 ];
 
-let lang="it";
+let lang="en";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderNews(){
   const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="it"?"it-IT":"en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -342,7 +342,7 @@ function setLang(l){
   document.getElementById("l-it").setAttribute("aria-pressed",l==="it");
   document.getElementById("l-en").setAttribute("aria-pressed",l==="en");
   renderNews();
-  try{localStorage.setItem("z14lang",l)}catch(e){}
+  try{localStorage.setItem("z14lang2",l)}catch(e){}
 }
 document.getElementById("l-it").onclick=()=>setLang("it");
 document.getElementById("l-en").onclick=()=>setLang("en");
@@ -356,7 +356,7 @@ for(let c=0;c<6;c++)for(let r=2;r>=0;r--){
   nm+=`<text x="${cx}" y="${cy+(hot?22:12)}" font-size="${hot?64:34}" fill="#fff" fill-opacity="${hot?1:.22}">${z}</text>`;z++;
 }
 document.getElementById("nums").innerHTML=nm;
-let saved="it";try{saved=localStorage.getItem("z14lang")||"it"}catch(e){}
+let saved="en";try{saved=localStorage.getItem("z14lang2")||"en"}catch(e){}
 setLang(saved);
 }
 </script>
