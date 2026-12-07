@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zone14global.it/sitemap.xml
