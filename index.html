@@ -236,6 +236,18 @@ a{color:inherit}
 .axc .k{font-size:13px;font-weight:700;color:#e10600}
 .axc h3{font:900 26px/1.05 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:4px 0 6px;font-style:italic;color:#0b0b0b}
 .axc p{margin:0;font-size:15px}
+.axs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.axs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:700;text-decoration:none}
+.axs a:hover,.axs a:focus-visible{background:#e10600}
+.axn{grid-column:1/-1;margin-top:18px}
+.apex .nw{border-top-color:#e10600}
+.apex .nw .d,.apex .nw p{color:#4a4a4a}
+.apex .nw h3{color:#0b0b0b}
+.apex .nw.lead>p,.apex .nw details p{color:#1a1a1a}
+.apex .nw summary{background:#e10600}
+.apex .nw details[open] summary{background:none;border-color:#bbb;color:#0b0b0b}
+.apex .gal-c button{border-color:#bbb;color:#0b0b0b}
+.apex .gal-c button:hover,.apex .gal-c button:focus-visible{background:#e10600;border-color:#e10600;color:#fff}
 @media(max-width:760px){.apex .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band apex" id="apex">
@@ -245,6 +257,7 @@ a{color:inherit}
       <h2 data-it="Il motorsport, dentro la curva" data-en="Motorsport, from the apex">Motorsport, from the apex</h2>
       <p data-it="APEX è il nostro brand dedicato ai motori: Formula 1, pagelle, storie e analisi, con un occhio speciale per la Ferrari e per Kimi Antonelli." data-en="APEX is our motorsport brand: Formula 1 news, ratings, stories and analysis, with a special eye on Ferrari and Kimi Antonelli.">APEX is our motorsport brand: Formula 1 news, ratings, stories and analysis, with a special eye on Ferrari and Kimi Antonelli.</p>
       <p class="note" data-it="Parte del network ZONA 14. Contenuti principalmente in italiano." data-en="Part of the ZONA 14 network. Content mainly in Italian.">Part of the ZONA 14 network. Content mainly in Italian.</p>
+      <div class="axs"><a href="https://www.tiktok.com/@apex.motosports" target="_blank" rel="noopener">TikTok @apex.motosports</a></div>
     </div>
     <div class="ax">
       <article class="axc"><span class="k" data-it="Serie · 9:16" data-en="Series · 9:16">Series · 9:16</span><h3>Beyond the Grid</h3>
@@ -254,6 +267,7 @@ a{color:inherit}
       <article class="axc"><span class="k" data-it="Focus" data-en="Focus">Focus</span><h3>Ferrari &amp; Antonelli</h3>
         <p data-it="News e analisi sulla Rossa e sul talento italiano della Mercedes." data-en="News and analysis on Ferrari and Mercedes' Italian talent.">News and analysis on Ferrari and Mercedes' Italian talent.</p></article>
     </div>
+    <div class="news axn" id="apexnews"></div>
   </div>
 </section>
 
@@ -319,6 +333,22 @@ a{color:inherit}
 <script>
 {
 /* NOTIZIE: aggiungi in cima. img = percorso facoltativo, es. "img/news1.jpg" */
+const apexNews=[
+ {d:"2026-12-07",tag:"F1 · 2026",
+  gal:[1,2,3,4,5].map(i=>`img/news/apex-pagelle-ferrari-${i}.webp`),galAlt:"Pagelle Ferrari 2026 di APEX",
+  t:"Le pagelle Ferrari 2026: Hamilton 7.5, Scuderia 6.5, Leclerc 6",
+  en:"Ferrari 2026 ratings: Hamilton 7.5, team 6.5, Leclerc 6",
+  p:"Una vittoria a testa e il secondo posto tra i Costruttori. Ma chi ha convinto davvero?",
+  pen:"One win each and second in the Constructors'. But who really impressed?",
+  b:["Lewis Hamilton, voto 7.5. La rinascita: 5° nel Mondiale con 283 punti, dopo un 2025 senza podi arriva la prima vittoria in rosso a Barcellona e la prima pole con la Ferrari. Chiude davanti al compagno, a un solo punto da Norris. Mezzo voto in meno per un finale di stagione in calo e i troppi contatti con Leclerc. Top: Barcellona. Flop: Monza.",
+     "Charles Leclerc, voto 6. Doveva essere l'anno del \u201cora o mai più\u201d: 6° con 262 punti, la vittoria a Silverstone è il picco, ma per la prima volta chiude dietro al compagno nel Mondiale. Pesano il ritiro di Monza dopo il contatto con Hamilton e la penalità in Messico. Sufficienza, niente di più. Top: Silverstone. Flop: Monza.",
+     "Scuderia Ferrari (SF-26), voto 6.5. Dal quarto al secondo posto Costruttori con 545 punti e 2 vittorie: il passo avanti c'è. Partenza forte, prima forza dietro la Mercedes, due piloti vincenti. Poi lo sviluppo si ferma, il motore paga cavalli e la convivenza tra i piloti diventa un caso fino agli ordini di scuderia in Qatar. Top: avvio di stagione. Flop: seconda metà.",
+     "E i vostri voti? Scriveteli nei commenti su TikTok. Il 2027 vale 20 anni di attesa."],
+  ben:["Lewis Hamilton, 7.5. The rebirth: 5th in the championship with 283 points. After a podium-less 2025 came his first win in red in Barcelona and his first pole with Ferrari. He finished ahead of his team-mate, one point behind Norris. Half a mark off for a fading end to the season and too many clashes with Leclerc. Top: Barcelona. Flop: Monza.",
+     "Charles Leclerc, 6. It was meant to be now-or-never: 6th with 262 points. Silverstone was the high point, but for the first time he finished behind his team-mate in the standings. The Monza retirement after contact with Hamilton and the penalty in Mexico weigh heavily. A pass, nothing more. Top: Silverstone. Flop: Monza.",
+     "Scuderia Ferrari (SF-26), 6.5. From fourth to second in the Constructors' with 545 points and 2 wins: real progress. A strong start as the main threat behind Mercedes, with two race-winning drivers. Then development stalled, the engine lacked power and the drivers' relationship became a story, all the way to team orders in Qatar. Top: start of the season. Flop: second half.",
+     "What would you give them? Tell us in the comments on TikTok. 2027 is worth a 20-year wait."]}
+];
 const news=[
  {d:"2026-12-07",tag:"Champions League · Preview",
   t:"Roma vs Sporting CP: predicted line-ups",
@@ -374,11 +404,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function renderNews(){
   const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="it"?"it-IT":"en-GB",{day:"numeric",month:"long",year:"numeric"});
   const it=lang==="it";
-  document.getElementById("news").innerHTML=news.map((n,i)=>{
+  const draw=(list,el)=>{document.getElementById(el).innerHTML=list.map((n,i)=>{
     const body=(it?n.b:(n.ben||n.b))||[];
     const gal=n.gal?`<div class="gal-w"><div class="gal" tabindex="0" aria-label="${esc(n.galAlt||"")}">${n.gal.map((g,k)=>`<img src="${esc(g)}" alt="${esc((n.galAlt||"")+" "+(k+1)+"/"+n.gal.length)}" width="1080" height="1350" loading="${k<2?"eager":"lazy"}">`).join("")}</div><div class="gal-c"><button type="button" class="gp" aria-label="Slide precedente">←</button><button type="button" class="gn" aria-label="Slide successiva">→</button></div></div>`:"";
     return `<article class="nw${i===0?" lead":""}">${n.img?`<img src="${esc(n.img)}" alt="">`:""}<div class="d">${esc(n.tag||"")}${n.tag?" · ":""}${esc(fmt(n.d))}</div><h3>${esc(it?n.t:(n.en||n.t))}</h3><p>${esc(it?n.p:(n.pen||n.p))}</p>${gal}${body.length?`<details><summary>${it?"Leggi tutto":"Read more"}</summary>${body.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`:""}</article>`;
-  }).join("");
+  }).join("");};
+  draw(news,"news");draw(apexNews,"apexnews");
   document.querySelectorAll(".gal-w").forEach(w=>{const g=w.querySelector(".gal");const mv=d=>g.scrollBy({left:d*g.clientWidth*0.85,behavior:"smooth"});w.querySelector(".gp").onclick=()=>mv(-1);w.querySelector(".gn").onclick=()=>mv(1);g.onkeydown=e=>{if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1)}});
 }
 function setLang(l){
