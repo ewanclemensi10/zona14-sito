@@ -193,7 +193,13 @@ a{color:inherit}
 .nw .d{font-size:14px;color:var(--soft);font-weight:500}
 .nw h3{font-size:28px;margin:6px 0 8px}
 .nw p{margin:0;color:var(--soft)}
-.nw.lead{grid-column:1/-1;max-width:820px}
+.nw.lead{grid-column:1/-1;max-width:980px}
+.gal-w{margin-top:18px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal img{flex:0 0 min(340px,80%);width:min(340px,80%);height:auto;aspect-ratio:4/5;border-radius:12px;scroll-snap-align:start;margin:0;object-fit:cover}
+.gal-c{display:flex;gap:8px;margin-top:8px}
+.gal-c button{width:46px;height:46px;border-radius:50%;border:1px solid #3a4680;background:none;color:#fff;font-size:20px;cursor:pointer}
+.gal-c button:hover,.gal-c button:focus-visible{background:var(--blue);border-color:var(--blue)}
 .nw.lead h3{font-size:clamp(32px,4vw,46px)}
 .nw.lead>p{font-size:18px;color:var(--ink)}
 .nw details{margin-top:14px}
@@ -201,7 +207,7 @@ a{color:inherit}
 .nw summary::-webkit-details-marker{display:none}
 .nw details[open] summary{background:none;border:1px solid #3a4680}
 .nw details p{margin-top:14px;font-size:17px;line-height:1.65;color:var(--ink)}
-.nw img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.nw>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px}
 @media(max-width:900px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.news{grid-template-columns:1fr}}
 </style>
@@ -278,6 +284,23 @@ a{color:inherit}
 {
 /* NOTIZIE: aggiungi in cima. img = percorso facoltativo, es. "img/news1.jpg" */
 const news=[
+ {d:"2026-12-07",tag:"Serie A · Panchine",
+  gal:[1,2,3,4,5,6].map(i=>`img/news/napoli-dopo-allegri-${i}.webp`),
+  galAlt:"Napoli, chi dopo Allegri? Le slide di Z14",
+  t:"Napoli, chi dopo Allegri? I nomi sul tavolo di De Laurentiis",
+  en:"Napoli: who comes after Allegri? The names on De Laurentiis's desk",
+  p:"Allegri è a rischio esonero. Ecco i candidati alla panchina azzurra, i pro e i contro di ognuno. E chi sceglieremmo noi.",
+  pen:"Allegri's job is on the line. Here are the candidates for the Napoli bench, the pros and cons of each, and who we would pick.",
+  b:["Perché Allegri traballa. Il Napoli ha 19 punti in 14 giornate, il peggior bottino dal 2007/08, ed è nono con 5 vittorie, 4 pareggi e 5 sconfitte. Ha segnato solo in 2 delle ultime 5 partite di campionato e lo 0-1 con il Lecce al Maradona, tra i fischi, è stato l'ultima goccia. Liberarsi di Allegri, che non vuole dimettersi, costerebbe circa 8 milioni. De Laurentiis avrebbe perso la fiducia nel tecnico: mercoledì è previsto un vertice con Allegri e il ds Manna.",
+     "I favoriti. Igor Tudor è in pole per Repubblica e Corriere dello Sport: è il \u201csergente di ferro\u201d che cerca De Laurentiis e uno specialista dei subentri, ma è visto più come soluzione immediata che come progetto. Vincenzo Montella, indicato da Sport Mediaset come il preferito del presidente, è napoletano e libero dopo la Turchia, ma sarebbe un traghettatore fino a giugno. Rafa Benítez, prima scelta per Repubblica, conosce club e ambiente dal 2013-15, però sarebbe un ritorno al passato.",
+     "Le alternative. Thiago Motta, rilanciato da Sky, porta calcio di proposta e un'idea di progetto, ma l'esperienza alla Juve è finita con l'esonero. Stefano Pioli ha esperienza e uno scudetto con il Milan nel 2022, ma a Firenze è stato esonerato dopo 4 punti in 10 giornate. Fabio Cannavaro, ipotesi del Mattino, sarebbe un simbolo azzurro fino a giugno, con poca esperienza in panchina ad alto livello.",
+     "La scelta di Z14: Igor Tudor. Per salvare la stagione serve un allenatore che entri subito e rimetta ordine: ha il carattere giusto, sa subentrare a stagione in corso (Lazio 2024, Juve 2025) e lascia aperta la scelta del progetto in estate.",
+     "Due settimane per decidere: 8 dicembre Napoli-Club Brugge (Champions League), 13 dicembre Napoli-Milan, 16 dicembre Napoli-Fiorentina (Coppa Italia), 20 dicembre Atalanta-Napoli. E voi chi scegliereste? Scrivetecelo nei commenti dei nostri social."],
+  ben:["Why Allegri is wobbling. Napoli have 19 points from 14 games, their worst haul since 2007/08, and sit ninth with 5 wins, 4 draws and 5 defeats. They have scored in only 2 of their last 5 league games, and the 0-1 home defeat to Lecce, amid boos, was the last straw. Sacking Allegri, who won't resign, would cost around 8 million. De Laurentiis is said to have lost faith in him, with a summit with Allegri and sporting director Manna expected on Wednesday.",
+     "The favourites. Igor Tudor leads the race according to Repubblica and Corriere dello Sport: the \u201ciron sergeant\u201d De Laurentiis wants and a mid-season specialist, though more a quick fix than a project. Vincenzo Montella, named by Sport Mediaset as the president's favourite, is from Naples and free after Turkey, but would be a stopgap until June. Rafa Benítez, first choice for Repubblica, knows the club from 2013-15, but it would be a step back into the past.",
+     "The alternatives. Thiago Motta, floated by Sky, brings proactive football and a long-term idea, but his Juve spell ended with the sack. Stefano Pioli has experience and a 2022 Scudetto with Milan, but was sacked by Fiorentina after 4 points in 10 games. Fabio Cannavaro, Il Mattino's option, would be a Napoli icon until June with little top-level coaching experience.",
+     "Z14's pick: Igor Tudor. To save the season Napoli need a coach who can step in and restore order: he has the character, knows how to take over mid-season (Lazio 2024, Juve 2025) and leaves the summer decision open.",
+     "Two weeks to decide: 8 Dec Napoli v Club Brugge (Champions League), 13 Dec Napoli v Milan, 16 Dec Napoli v Fiorentina (Coppa Italia), 20 Dec Atalanta v Napoli. Who would you pick? Tell us on our socials."]},
  {d:"2026-12-07",tag:"Serie A · Napoli",
   t:"Napoli, le scelte di Allegri non bastano: il Lecce vince al Maradona",
   en:"Napoli: Allegri's choices fall short as Lecce win at the Maradona",
@@ -300,8 +323,10 @@ function renderNews(){
   const it=lang==="it";
   document.getElementById("news").innerHTML=news.map((n,i)=>{
     const body=(it?n.b:(n.ben||n.b))||[];
-    return `<article class="nw${i===0?" lead":""}">${n.img?`<img src="${esc(n.img)}" alt="">`:""}<div class="d">${esc(n.tag||"")}${n.tag?" · ":""}${esc(fmt(n.d))}</div><h3>${esc(it?n.t:(n.en||n.t))}</h3><p>${esc(it?n.p:(n.pen||n.p))}</p>${body.length?`<details><summary>${it?"Leggi tutto":"Read more"}</summary>${body.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`:""}</article>`;
+    const gal=n.gal?`<div class="gal-w"><div class="gal" tabindex="0" aria-label="${esc(n.galAlt||"")}">${n.gal.map((g,k)=>`<img src="${esc(g)}" alt="${esc((n.galAlt||"")+" "+(k+1)+"/"+n.gal.length)}" width="1080" height="1350" loading="${k<2?"eager":"lazy"}">`).join("")}</div><div class="gal-c"><button type="button" class="gp" aria-label="Slide precedente">←</button><button type="button" class="gn" aria-label="Slide successiva">→</button></div></div>`:"";
+    return `<article class="nw${i===0?" lead":""}">${n.img?`<img src="${esc(n.img)}" alt="">`:""}<div class="d">${esc(n.tag||"")}${n.tag?" · ":""}${esc(fmt(n.d))}</div><h3>${esc(it?n.t:(n.en||n.t))}</h3><p>${esc(it?n.p:(n.pen||n.p))}</p>${gal}${body.length?`<details><summary>${it?"Leggi tutto":"Read more"}</summary>${body.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`:""}</article>`;
   }).join("");
+  document.querySelectorAll(".gal-w").forEach(w=>{const g=w.querySelector(".gal");const mv=d=>g.scrollBy({left:d*g.clientWidth*0.85,behavior:"smooth"});w.querySelector(".gp").onclick=()=>mv(-1);w.querySelector(".gn").onclick=()=>mv(1);g.onkeydown=e=>{if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1)}});
 }
 function setLang(l){
   lang=l;document.documentElement.lang=l==="it"?"it":"en";
