@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZONA 14</title>
-<meta name="claude:search" content="Sito web di ZONA 14 (Z14), media di calcio con account italiano e versione internazionale Z14 GLOBAL. Portale di notizie sportive in stile testata: barra delle sezioni (Serie A, Premier League, Champions League, calciomercato, F1), ultim'ora che scorre, notizia principale in evidenza, griglia di articoli e pagina di lettura. Include la sezione motorsport APEX e i canali social. Blu notte e blu elettrico su fondo chiaro.">
+<meta name="claude:search" content="Sito web di ZONA 14 (Z14), media di calcio con account italiano e versione internazionale Z14 GLOBAL. Portale di notizie sportive in stile testata: barra delle sezioni (Serie A, Premier League, Champions League, calciomercato, F1), ultim'ora che scorre, notizia principale in evidenza, griglia di articoli e pagina di lettura. Include la sezione motorsport APEX (F1, MotoGP, Formula E, F2, F3, WEC) che trasforma il portale in rosso e bianco, e i canali social. Blu notte e blu elettrico su fondo chiaro.">
 <meta name="description" content="ZONA 14: football news, interviews, podcasts and documentaries. Z14 GLOBAL for the world, Z14 for Italy.">
 <meta property="og:title" content="ZONA 14 – Football seen from Zone 14">
 <meta property="og:description" content="Football news, interviews, podcasts and documentaries. Z14 GLOBAL for the world, Z14 for Italy.">
@@ -75,18 +75,41 @@ button{font:inherit;cursor:pointer}
 .tick .tr a{text-decoration:none;font-size:14px;font-weight:500;margin-right:36px}
 .tick .tr a::before{content:"●";color:var(--blue);margin-right:10px;font-size:10px;vertical-align:2px}
 @keyframes tk{to{transform:translateX(-100%)}}
+.axlogo{display:none}
+.axlogo img{height:30px;width:auto;display:block}
+body.apx .mast{background:#fff;color:#0b0b0b;border-bottom:1px solid #e5e5e5}
+body.apx .logo{display:none}
+body.apx .axlogo{display:block}
+body.apx .fol{color:#444}
+body.apx .lang{border-color:#ddd}
+body.apx .lang button{color:#444}
+body.apx .lang button[aria-pressed=true]{background:#e10600;color:#fff}
+body.apx .secs{background:#e10600}
+body.apx .secs a.back{background:#0b0b0b;margin-right:6px}
+body.apx .tick b{background:#0b0b0b}
+body.apx .tick .tr a::before{color:#e10600}
+body.apx{--page:#f4f4f2}
+body.apx .side h2{border-bottom-color:#e10600}
+body.apx .cd:hover h3,body.apx .side a:hover h3{color:#e10600}
+body.apx .apex{display:none}
+.reader.ax .rbar{background:#0b0b0b}
+.reader.ax .more{border-top-color:#e10600}
+.th.mt .ln{display:none}
+.th.mt .bg{background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 92px),radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.22),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.4))}
+.th.mt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/14px 14px;opacity:.85}
+.side .nil{padding:12px 0;color:var(--soft);font-size:14px}
 @media(max-width:600px){.fol{display:none}.logo{font-size:24px}}
 </style>
 <div class="top">
   <header class="mast"><div class="wrap">
-    <a class="logo" href="#" aria-label="ZONA 14 home"><img src="img/logo.webp" alt="" width="42" height="42">ZONA 14</a>
+    <a class="logo" href="#" aria-label="ZONA 14 home"><img src="img/logo.webp" alt="" width="42" height="42">ZONA 14</a><a class="axlogo" href="#s-apex" aria-label="APEX Motorsport"><img src="img/apex-logo.webp" alt="APEX Motorsport" width="900" height="222"></a>
     <div class="sp">
       <a class="fol" href="#account" data-it="Seguici" data-en="Follow us">Follow us</a>
       <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-it" aria-pressed="false">IT</button></div>
     </div>
   </div></header>
   <nav class="secs" aria-label="Sezioni"><div class="wrap" id="secs"></div></nav>
-  <div class="tick"><div class="wrap"><b data-it="ULTIM'ORA" data-en="LATEST">LATEST</b><div class="mv"><div class="tr" id="tick"></div></div></div></div>
+  <div class="tick"><div class="wrap"><b id="tkl">LATEST</b><div class="mv"><div class="tr" id="tick"></div></div></div></div>
 </div>
 
 <style>
@@ -131,7 +154,7 @@ main{padding-block:22px 40px}
 </style>
 <main class="wrap" id="home">
   <div class="lead"><div id="hero"></div><aside class="side"><h2 data-it="Le più recenti" data-en="Latest">Latest</h2><ol id="latest"></ol></aside></div>
-  <div class="grid-h"><h2 id="gridt">News</h2></div>
+  <div class="grid-h" id="gridh"><h2 id="gridt">News</h2></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -171,17 +194,19 @@ main{padding-block:22px 40px}
 .apx-h a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:700;text-decoration:none}
 .apx-h a:hover{background:#e10600}
 .apx-fm{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.apx-fm a{text-decoration:none}
+.apx-fm a span{background:#e10600;color:#fff;border-color:#e10600}
 .apx-fm span{font-size:13px;font-weight:700;border:1px solid #ddd;border-radius:999px;padding:6px 12px;background:#fff}
 </style>
 <section class="apex" id="apex">
   <div class="wrap">
     <div class="apx-h">
       <img src="img/apex-logo.webp" alt="APEX Motorsport" width="900" height="222">
-      <p data-it="F1 e motorsport: notizie, pagelle e analisi, con un occhio speciale per la Ferrari e per Kimi Antonelli." data-en="F1 and motorsport: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.">F1 and motorsport: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.</p>
+      <p data-it="F1, MotoGP, Formula E, F2, F3 e WEC: notizie, pagelle e analisi, con un occhio speciale per Ferrari e Kimi Antonelli." data-en="F1, MotoGP, Formula E, F2, F3 and WEC: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.">F1, MotoGP, Formula E, F2, F3 and WEC: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.</p>
       <a href="https://www.tiktok.com/@apex.motosports" target="_blank" rel="noopener">TikTok @apex.motosports</a>
     </div>
     <div class="grid" id="apexgrid"></div>
-    <div class="apx-fm"><span>Beyond the Grid · 9:16</span><span data-it="Pagelle F1 2026" data-en="F1 2026 ratings">F1 2026 ratings</span><span>Ferrari &amp; Antonelli</span></div>
+    <div class="apx-fm"><a href="#s-apex"><span data-it="Apri APEX →" data-en="Open APEX →">Open APEX →</span></a><span>F1</span><span>MotoGP</span><span>Formula E</span><span>F2</span><span>F3</span><span>WEC</span></div>
   </div>
 </section>
 
@@ -386,24 +411,34 @@ const news=[
 
 let lang="en",cat="all";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CATS=[
+const FOOT=[
  {k:"all",it:"Home",en:"Home"},
  {k:"serie-a",it:"Serie A",en:"Serie A",c:"#1f5bff",lb:"Serie A"},
  {k:"premier",it:"Premier League",en:"Premier League",c:"#5a1bb5",lb:"Premier"},
  {k:"champions",it:"Champions League",en:"Champions League",c:"#0a1f66",lb:"Champions"},
  {k:"mercato",it:"Calciomercato",en:"Transfers",c:"#e26a00",lb:"Mercato"},
  {k:"coppe",it:"Coppe",en:"Cups",c:"#0f7a4a",lb:"Cup"},
- {k:"altri",it:"Altri campionati",en:"World football",c:"#0d6c8a",lb:"Football"},
- {k:"f1",it:"F1 · APEX",en:"F1 · APEX",c:"#e10600",lb:"F1"}];
+ {k:"altri",it:"Altri campionati",en:"World football",c:"#0d6c8a",lb:"Football"}];
+const MOTO=[
+ {k:"apex",it:"Tutto APEX",en:"All APEX",c:"#e10600",lb:"APEX"},
+ {k:"f1",it:"F1",en:"F1",c:"#e10600",lb:"F1"},
+ {k:"motogp",it:"MotoGP",en:"MotoGP",c:"#b3001b",lb:"MotoGP"},
+ {k:"formula-e",it:"Formula E",en:"Formula E",c:"#0047bb",lb:"Formula E"},
+ {k:"f2",it:"F2",en:"F2",c:"#0a6e8c",lb:"F2"},
+ {k:"f3",it:"F3",en:"F3",c:"#5c6b7a",lb:"F3"},
+ {k:"wec",it:"WEC",en:"WEC",c:"#1d1d1d",lb:"WEC"}];
+const ALLC=[...FOOT,...MOTO];
+const isMoto=k=>MOTO.some(m=>m.k===k);
+const motoOf=t=>/motogp|moto2|moto3/.test(t)?"motogp":/formula e/.test(t)?"formula-e":/^f2\b|formula 2/.test(t)?"f2":/^f3\b|formula 3/.test(t)?"f3":/wec|le mans|endurance|hypercar/.test(t)?"wec":"f1";
 const catOf=n=>{const t=(n.tag||"").toLowerCase();
- if(n._apex||/^f1|motorsport|formula/.test(t))return"f1";
+ if(n._apex)return motoOf(t);
  if(/mercato|transfer/.test(t))return"mercato";
  if(/champions|europa|conference/.test(t))return"champions";
  if(/^serie a/.test(t))return"serie-a";
  if(/premier|man utd|chelsea|arsenal|liverpool/.test(t))return"premier";
  if(/cup|coppa/.test(t))return"coppe";
  return"altri"};
-const C=k=>CATS.find(x=>x.k===k)||CATS[6];
+const C=k=>ALLC.find(x=>x.k===k)||FOOT[6];
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
 const all=[...news.map(n=>({...n})),...apexNews.map(n=>({...n,_apex:1}))];
 all.forEach(n=>{n.cat=catOf(n);n.id="a-"+n.d+"-"+slug(n.en||n.t)});
@@ -412,37 +447,50 @@ const T=n=>lang==="it"?n.t:(n.en||n.t),P=n=>lang==="it"?n.p:(n.pen||n.p),B=n=>(l
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="it"?"it-IT":"en-GB",{day:"numeric",month:"long"});
 const chip=n=>{const c=C(n.cat);return `<span class="chip" style="background:${c.c}">${esc(n.tag?n.tag.split("·")[0].trim():c.lb)}</span>`};
 const thumb=n=>{const c=C(n.cat);const img=n.img||(n.gal&&n.gal[0]);
- return `<div class="th" style="--c:${c.c}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="bg"></div><div class="ln"></div><div class="lb">${esc((n.tag||c.lb).split("·").pop().trim())}</div>`}</div>`};
+ return `<div class="th${n._apex?" mt":""}" style="--c:${c.c}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="bg"></div><div class="ln"></div><div class="lb">${esc((n.tag||c.lb).split("·").pop().trim())}</div>`}</div>`};
 const card=n=>`<a class="cd" href="#${n.id}">${thumb(n)}<div class="tx"><div class="meta">${chip(n)}<span>${esc(fmt(n.d))}</span></div><h3>${esc(T(n))}</h3><p>${esc(P(n))}</p></div></a>`;
-function drawSecs(){document.getElementById("secs").innerHTML=CATS.map(c=>`<a href="#${c.k==="all"?"":"s-"+c.k}" class="${c.k==="f1"?"f1":""}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`).join("")}
+const mode=()=>isMoto(cat)?"moto":"foot";
+function drawSecs(){
+ const m=mode();
+ const items=m==="moto"
+  ?[`<a href="#" class="back">← ${lang==="it"?"Calcio":"Football"}</a>`,...MOTO.map(c=>`<a href="#s-${c.k}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`)]
+  :[...FOOT.map(c=>`<a href="#${c.k==="all"?"":"s-"+c.k}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`),`<a href="#s-apex" class="f1">F1 · APEX</a>`];
+ const w=document.getElementById("secs");w.innerHTML=items.join("");
+ const cur=w.querySelector("[aria-current=true]");w.scrollLeft=cur?Math.max(0,cur.offsetLeft-60):0;
+}
 function render(){
+ const m=mode();document.body.classList.toggle("apx",m==="moto");
  drawSecs();
- const foot=all.filter(n=>!n._apex).sort(byDate);
- document.getElementById("tick").innerHTML=foot.slice(0,8).map(n=>`<a href="#${n.id}">${esc(T(n))}</a>`).join("");
- let list=(cat==="all"?foot:all.filter(n=>n.cat===cat)).slice().sort(byDate);
+ const pool=all.filter(n=>m==="moto"?n._apex:!n._apex).sort(byDate);
+ let list=(cat==="all"||cat==="apex")?pool:pool.filter(n=>n.cat===cat);
+ const tk=list.length>=3?list:pool;
+ document.getElementById("tkl").textContent=m==="moto"?(lang==="it"?"ULTIM'ORA · APEX":"LATEST · APEX"):(lang==="it"?"ULTIM'ORA":"LATEST");
+ document.getElementById("tick").innerHTML=tk.slice(0,8).map(n=>`<a href="#${n.id}">${esc(T(n))}</a>`).join("");
  const h=list[0];
- document.getElementById("hero").innerHTML=h?`<a class="hero" href="#${h.id}">${thumb(h)}<div class="tx"><div class="meta">${chip(h)}<span>${esc(fmt(h.d))}</span></div><h1>${esc(T(h))}</h1><p>${esc(P(h))}</p></div></a>`:`<div class="empty">${lang==="it"?"Nessuna notizia in questa sezione per ora.":"No stories in this section yet."}</div>`;
- document.getElementById("latest").innerHTML=list.slice(1,7).map(n=>`<li><a href="#${n.id}"><div class="meta">${chip(n)}<span>${esc(fmt(n.d))}</span></div><h3>${esc(T(n))}</h3></a></li>`).join("");
+ const empty=`<div class="empty"><b>${esc(C(cat)[lang])}</b><br>${lang==="it"?"Le prime notizie di questa sezione arrivano presto.":"The first stories in this section are coming soon."}</div>`;
+ document.getElementById("hero").innerHTML=h?`<a class="hero" href="#${h.id}">${thumb(h)}<div class="tx"><div class="meta">${chip(h)}<span>${esc(fmt(h.d))}</span></div><h1>${esc(T(h))}</h1><p>${esc(P(h))}</p></div></a>`:empty;
+ document.getElementById("latest").innerHTML=list.slice(1,7).map(n=>`<li><a href="#${n.id}"><div class="meta">${chip(n)}<span>${esc(fmt(n.d))}</span></div><h3>${esc(T(n))}</h3></a></li>`).join("")||`<li class="nil">${lang==="it"?"Nessun'altra notizia per ora.":"No other stories yet."}</li>`;
  document.getElementById("gridt").textContent=cat==="all"?(lang==="it"?"Ultime notizie":"Latest news"):C(cat)[lang];
- document.getElementById("grid").innerHTML=list.slice(7).map(card).join("")||"";
- document.getElementById("apexgrid").innerHTML=all.filter(n=>n._apex).sort(byDate).slice(0,6).map(card).join("");
+ document.getElementById("grid").innerHTML=list.slice(7).map(card).join("");
+ document.getElementById("gridh").style.display=list.length>7?"":"none";
+ document.getElementById("apexgrid").innerHTML=all.filter(n=>n._apex).sort(byDate).slice(0,3).map(card).join("");
 }
 function openArt(id){
  const n=all.find(x=>x.id===id);if(!n)return false;
  const gal=n.gal?`<div class="gal" tabindex="0">${n.gal.map((g,k)=>`<img src="${esc(g)}" alt="${esc((n.galAlt||"")+" "+(k+1)+"/"+n.gal.length)}" width="1080" height="1350" loading="${k<2?"eager":"lazy"}">`).join("")}</div><div class="gal-c"><button type="button" class="gp" aria-label="Previous">←</button><button type="button" class="gn" aria-label="Next">→</button></div>`:thumb(n);
- const more=all.filter(x=>x.id!==id&&x.cat===n.cat).sort(byDate).slice(0,4);
+ const more=all.filter(x=>x.id!==id&&x._apex===n._apex).sort(byDate).slice(0,4);
  document.getElementById("art").innerHTML=`<div class="meta">${chip(n)}<span>${esc(n.tag||"")}</span><span>· ${esc(fmt(n.d))}</span></div><h1>${esc(T(n))}</h1><p class="dek">${esc(P(n))}</p>${gal}<div class="bd">${B(n).map(p=>`<p>${esc(p)}</p>`).join("")}</div>${more.length?`<div class="more"><h2>${lang==="it"?"Leggi anche":"Read next"}</h2>${more.map(m=>`<a href="#${m.id}">${esc(T(m))}</a>`).join("")}</div>`:""}`;
  const g=document.querySelector("#art .gal");if(g){const mv=d=>g.scrollBy({left:d*g.clientWidth*.85,behavior:"smooth"});document.querySelector("#art .gp").onclick=()=>mv(-1);document.querySelector("#art .gn").onclick=()=>mv(1)}
- const r=document.getElementById("reader");r.classList.add("on");r.scrollTop=0;document.body.style.overflow="hidden";document.title=T(n)+" · ZONA 14";return true}
-function closeArt(){document.getElementById("reader").classList.remove("on");document.body.style.overflow="";document.title="ZONA 14"}
+ const r=document.getElementById("reader");r.classList.toggle("ax",!!n._apex);r.classList.add("on");r.scrollTop=0;document.body.style.overflow="hidden";document.title=T(n)+(n._apex?" · APEX":" · ZONA 14");return true}
+function closeArt(){document.getElementById("reader").classList.remove("on");document.body.style.overflow="";document.title=isMoto(cat)?"APEX · ZONA 14":"ZONA 14"}
 function route(){const h=location.hash.slice(1);
  if(h.startsWith("a-")){if(openArt(h))return}
  closeArt();
- if(h.startsWith("s-")){cat=h.slice(2);render();if(cat==="f1")document.getElementById("apex").scrollIntoView();else window.scrollTo(0,0)}
- else if(h===""||h==="home"){cat="all";render()}
+ if(h.startsWith("s-")&&ALLC.some(c=>c.k===h.slice(2))){cat=h.slice(2);render();window.scrollTo(0,0)}
+ else if(h===""||h==="home"){cat="all";render();window.scrollTo(0,0)}
  else{if(cat!=="all"){cat="all";render()}}
 }
-document.getElementById("back").onclick=()=>{if(history.length>1&&document.referrer.includes(location.host))history.back();else location.hash=cat==="all"?"":"s-"+cat};
+document.getElementById("back").onclick=()=>{location.hash=cat==="all"?"":"s-"+cat};
 document.getElementById("share").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent=lang==="it"?"Link copiato ✓":"Link copied ✓"}catch(x){b.textContent=location.href}setTimeout(()=>{b.textContent=b.dataset[lang]},2500)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("reader").classList.contains("on"))document.getElementById("back").click()});
 function setLang(l){
@@ -457,6 +505,7 @@ document.getElementById("l-it").onclick=()=>setLang("it");
 document.getElementById("l-en").onclick=()=>setLang("en");
 window.addEventListener("hashchange",route);
 let saved="en";try{saved=localStorage.getItem("z14lang2")||"en"}catch(e){}
+const h0=location.hash.slice(1);if(h0.startsWith("s-")&&ALLC.some(c=>c.k===h0.slice(2)))cat=h0.slice(2);
 setLang(saved);route();
 }
 </script>
