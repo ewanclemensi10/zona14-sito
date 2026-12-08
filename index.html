@@ -75,11 +75,12 @@ button{font:inherit;cursor:pointer}
 .tick .tr a{text-decoration:none;font-size:14px;font-weight:500;margin-right:36px}
 .tick .tr a::before{content:"●";color:var(--blue);margin-right:10px;font-size:10px;vertical-align:2px}
 @keyframes tk{to{transform:translateX(-100%)}}
-.axlogo{display:none}
-.axlogo img{height:30px;width:auto;display:block}
+.axlogo{display:none;align-items:center;gap:10px;text-decoration:none;color:#0b0b0b;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em}
+.axlogo img{width:42px;height:42px;display:block}
+.axlogo small{font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#e10600;align-self:center}
 body.apx .mast{background:#fff;color:#0b0b0b;border-bottom:1px solid #e5e5e5}
 body.apx .logo{display:none}
-body.apx .axlogo{display:block}
+body.apx .axlogo{display:flex}
 body.apx .fol{color:#444}
 body.apx .lang{border-color:#ddd}
 body.apx .lang button{color:#444}
@@ -98,11 +99,11 @@ body.apx .apex{display:none}
 .th.mt .bg{background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 92px),radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.22),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.4))}
 .th.mt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/14px 14px;opacity:.85}
 .side .nil{padding:12px 0;color:var(--soft);font-size:14px}
-@media(max-width:600px){.fol{display:none}.logo{font-size:24px}}
+@media(max-width:600px){.fol{display:none}.logo,.axlogo{font-size:24px}.axlogo small{display:none}}
 </style>
 <div class="top">
   <header class="mast"><div class="wrap">
-    <a class="logo" href="#" aria-label="ZONA 14 home"><img src="img/logo.webp" alt="" width="42" height="42">ZONA 14</a><a class="axlogo" href="#s-apex" aria-label="APEX Motorsport"><img src="img/apex-logo.webp" alt="APEX Motorsport" width="900" height="222"></a>
+    <a class="logo" href="#" aria-label="ZONA 14 home"><img src="img/logo.webp" alt="" width="42" height="42">ZONA 14</a><a class="axlogo" href="#s-apex" aria-label="APEX Motorsport"><img src="img/apex-icon.webp" alt="" width="42" height="42">APEX<small>MOTORSPORT</small></a>
     <div class="sp">
       <a class="fol" href="#account" data-it="Seguici" data-en="Follow us">Follow us</a>
       <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-it" aria-pressed="false">IT</button></div>
@@ -189,7 +190,9 @@ main{padding-block:22px 40px}
 .apex{background:#f6f6f4;border-top:4px solid #e10600}
 .apex .wrap{padding-block:34px 40px}
 .apx-h{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
-.apx-h img{width:min(260px,60vw);height:auto}
+.apx-brand{display:flex;align-items:center;gap:12px;font:900 40px/1 "Big Shoulders Display",Impact,sans-serif;color:#0b0b0b}
+.apx-brand img{width:64px;height:64px}
+.apx-brand small{font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#e10600}
 .apx-h p{margin:0;color:#444;max-width:52ch}
 .apx-h a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:700;text-decoration:none}
 .apx-h a:hover{background:#e10600}
@@ -201,7 +204,7 @@ main{padding-block:22px 40px}
 <section class="apex" id="apex">
   <div class="wrap">
     <div class="apx-h">
-      <img src="img/apex-logo.webp" alt="APEX Motorsport" width="900" height="222">
+      <span class="apx-brand"><img src="img/apex-icon.webp" alt="" width="64" height="64">APEX<small>MOTORSPORT</small></span>
       <p data-it="F1, MotoGP, Formula E, F2, F3 e WEC: notizie, pagelle e analisi, con un occhio speciale per Ferrari e Kimi Antonelli." data-en="F1, MotoGP, Formula E, F2, F3 and WEC: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.">F1, MotoGP, Formula E, F2, F3 and WEC: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.</p>
       <a href="https://www.tiktok.com/@apex.motosports" target="_blank" rel="noopener">TikTok @apex.motosports</a>
     </div>
