@@ -454,7 +454,7 @@ function drawSecs(){
  const m=mode();
  const items=m==="moto"
   ?[`<a href="#" class="back">← ${lang==="it"?"Calcio":"Football"}</a>`,...MOTO.map(c=>`<a href="#s-${c.k}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`)]
-  :[...FOOT.map(c=>`<a href="#${c.k==="all"?"":"s-"+c.k}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`),`<a href="#s-apex" class="f1">F1 · APEX</a>`];
+  :[...FOOT.map(c=>`<a href="#${c.k==="all"?"":"s-"+c.k}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`),`<a href="#s-apex" class="f1">APEX Motorsport</a>`];
  const w=document.getElementById("secs");w.innerHTML=items.join("");
  const cur=w.querySelector("[aria-current=true]");w.scrollLeft=cur?Math.max(0,cur.offsetLeft-60):0;
 }
@@ -464,7 +464,7 @@ function render(){
  const pool=all.filter(n=>m==="moto"?n._apex:!n._apex).sort(byDate);
  let list=(cat==="all"||cat==="apex")?pool:pool.filter(n=>n.cat===cat);
  const tk=list.length>=3?list:pool;
- document.getElementById("tkl").textContent=m==="moto"?(lang==="it"?"ULTIM'ORA · APEX":"LATEST · APEX"):(lang==="it"?"ULTIM'ORA":"LATEST");
+ document.getElementById("tkl").textContent=m==="moto"?(lang==="it"?"ULTIM'ORA · APEX MOTORSPORT":"LATEST · APEX MOTORSPORT"):(lang==="it"?"ULTIM'ORA":"LATEST");
  document.getElementById("tick").innerHTML=tk.slice(0,8).map(n=>`<a href="#${n.id}">${esc(T(n))}</a>`).join("");
  const h=list[0];
  const empty=`<div class="empty"><b>${esc(C(cat)[lang])}</b><br>${lang==="it"?"Le prime notizie di questa sezione arrivano presto.":"The first stories in this section are coming soon."}</div>`;
