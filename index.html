@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZONA 14</title>
-<meta name="claude:search" content="Sito web di ZONA 14 (Z14), media di calcio con account italiano e versione internazionale Z14 GLOBAL. Presenta i format del brand, le notizie di calcio, la sezione motorsport APEX e i canali social. Stile editoriale sportivo, blu notte e blu elettrico, con un campo da calcio diviso in 18 zone e la zona 14 evidenziata.">
+<meta name="claude:search" content="Sito web di ZONA 14 (Z14), media di calcio con account italiano e versione internazionale Z14 GLOBAL. Portale di notizie sportive in stile testata: barra delle sezioni (Serie A, Premier League, Champions League, calciomercato, F1), ultim'ora che scorre, notizia principale in evidenza, griglia di articoli e pagina di lettura. Include la sezione motorsport APEX e i canali social. Blu notte e blu elettrico su fondo chiaro.">
 <meta name="description" content="ZONA 14: football news, interviews, podcasts and documentaries. Z14 GLOBAL for the world, Z14 for Italy.">
 <meta property="og:title" content="ZONA 14 – Football seen from Zone 14">
 <meta property="og:description" content="Football news, interviews, podcasts and documentaries. Z14 GLOBAL for the world, Z14 for Italy.">
@@ -26,310 +26,200 @@
 @font-face{font-family:"Big Shoulders Display";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Big Shoulders Display";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4745042965582001" crossorigin="anonymous"></script>
 <style>
-/* VOICE occasion: sports media brand, confident and editorial
-   IDEA a tactical board: the pitch split in 18 zones, zone 14 lit up
-   PICTURE full-width pitch with zone 14 glowing, the brand born from it
-   COLOUR deep navy ground, white ink, electric blue accent, grass green only on the pitch
+/* VOICE a live sports newsroom: fast, dense, confident
+   IDEA the front page of a sports broadcaster's website
+   PICTURE the lead story as a big panel, colour-coded by competition
+   COLOUR navy masthead, electric blue section bar, white page, competition colours as accents
    TYPE Big Shoulders Display + Inter
-   LAYOUT laptop: title across top, pitch full width beneath; phone: stacked */
-:root{color-scheme:dark;--bg:#070b1a;--ink:#f3f5ff;--soft:#a8b0d6;--navy:#0a1236;--deep:#070b1a;--blue:#1f5bff;--sky:#7fa6ff;--line:#1c2550;--card:#0e1430}
-:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT masthead, section bar, ticker; lead story 2/3 + latest list 1/3; card grid; phone stacks */
+:root{color-scheme:light;--ink:#0b1026;--soft:#5b6280;--page:#eef0f6;--card:#fff;--line:#dde1ec;--navy:#070b1a;--blue:#1f5bff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-@media(max-width:600px){html{scroll-padding-top:136px}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4745042965582001" crossorigin="anonymous"></script>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:1px solid #1c2550}
-.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 26px/1 "Big Shoulders Display",Impact,sans-serif}
-.logo img{width:44px;height:44px;display:block}
-.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
-.links a{text-decoration:none;font-weight:500;font-size:15px;color:#c9d2ff;padding:8px 0}
-.links a:hover,.links a:focus-visible{color:#fff}
-.links .apx-link{color:#fff;font-weight:700;border-bottom:2px solid #e10600}
+.top{position:sticky;top:0;z-index:20}
+.mast{background:var(--navy);color:#fff}
+.mast .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em}
+.logo img{width:42px;height:42px}
+.mast .sp{margin-left:auto;display:flex;align-items:center;gap:10px}
+.fol{font-size:14px;color:#c9d2ff;text-decoration:none;padding:8px 4px}
+.fol:hover{color:#fff}
 .lang{display:flex;border:1px solid #2a356b;border-radius:999px;overflow:hidden}
-.lang button{font:600 14px Inter,sans-serif;background:none;color:#c9d2ff;border:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button{background:none;color:#c9d2ff;border:0;padding:0 14px;min-height:40px;font-weight:700;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--blue);color:#fff}
-@media(max-width:600px){.links{order:3;width:100%;margin:0}.lang{margin-left:auto}}
+.secs{background:var(--blue);color:#fff}
+.secs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.secs .wrap::-webkit-scrollbar{display:none}
+.secs a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:13px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+.secs a:hover{background:rgba(255,255,255,.12)}
+.secs a[aria-current=true]{border-bottom-color:#fff;background:rgba(0,0,0,.14)}
+.secs a.f1{margin-left:auto;background:#e10600}
+.tick{background:#fff;border-bottom:1px solid var(--line)}
+.tick .wrap{display:flex;align-items:center;gap:12px;height:42px;overflow:hidden}
+.tick b{flex:none;background:#e10600;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px;letter-spacing:.02em}
+.tick .mv{flex:1;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tick .tr{display:inline-block;animation:tk 60s linear infinite;padding-left:100%}
+.tick .tr:hover{animation-play-state:paused}
+.tick .tr a{text-decoration:none;font-size:14px;font-weight:500;margin-right:36px}
+.tick .tr a::before{content:"●";color:var(--blue);margin-right:10px;font-size:10px;vertical-align:2px}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media(max-width:600px){.fol{display:none}.logo{font-size:24px}}
 </style>
-<nav class="nav" aria-label="Principale">
-  <div class="wrap">
-    <a class="logo" href="#top"><img src="img/logo.webp" alt="" width="44" height="44">ZONA 14</a>
-    <div class="links">
-      <a href="#formati" data-it="Format" data-en="Shows">Format</a>
-      <a href="#notizie" data-it="Notizie" data-en="News">Notizie</a>
-      <a href="#apex" class="apx-link">APEX</a>
-      <a href="#account" data-it="Account" data-en="Accounts">Account</a>
-      <a href="#contatti" data-it="Contatti" data-en="Contact">Contatti</a>
+<div class="top">
+  <header class="mast"><div class="wrap">
+    <a class="logo" href="#" aria-label="ZONA 14 home"><img src="img/logo.webp" alt="" width="42" height="42">ZONA 14</a>
+    <div class="sp">
+      <a class="fol" href="#account" data-it="Seguici" data-en="Follow us">Follow us</a>
+      <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-it" aria-pressed="false">IT</button></div>
     </div>
-    <div class="lang" role="group" aria-label="Lingua">
-      <button id="l-en" aria-pressed="true">EN</button>
-      <button id="l-it" aria-pressed="false">IT</button>
-    </div>
-  </div>
-</nav>
+  </div></header>
+  <nav class="secs" aria-label="Sezioni"><div class="wrap" id="secs"></div></nav>
+  <div class="tick"><div class="wrap"><b data-it="ULTIM'ORA" data-en="LATEST">LATEST</b><div class="mv"><div class="tr" id="tick"></div></div></div></div>
+</div>
 
 <style>
-.hero{background:var(--deep);color:#fff;padding-bottom:0}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.hero h1{font-size:clamp(56px,10vw,128px);font-weight:900;text-transform:uppercase}
-.hero h1 span{display:block;color:var(--sky);font-size:.42em;letter-spacing:0}
-.ttl{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
-.crest{width:clamp(110px,16vw,190px);height:auto;flex:none;filter:drop-shadow(0 10px 30px rgba(31,91,255,.35))}
-.hero p{font-size:18px;color:#e3e8ff;margin:0 0 14px;max-width:46ch}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--blue)}
-.btn.p{background:var(--blue);color:#fff}
-.btn.g{color:#fff;border-color:#3a4680}
-.btn:hover,.btn:focus-visible{filter:brightness(1.15)}
-.pitch{margin-top:clamp(28px,4vw,48px);position:relative}
-.pitch svg{display:block;width:100%;height:auto}
-.z14{animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{50%{opacity:.55}}
-.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:#c3cbf0;padding:14px 0 28px}
-.cap strong{color:#fff}
-@media(max-width:760px){.hero .top{grid-template-columns:1fr}}
+main{padding-block:22px 40px}
+.lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.hero{background:var(--card);border-radius:10px;overflow:hidden;text-decoration:none;display:grid;grid-template-rows:auto 1fr;box-shadow:0 1px 2px rgba(11,16,38,.06)}
+.hero .th{aspect-ratio:16/8}
+.hero .tx{padding:20px 22px 22px}
+.hero h1{font-size:clamp(30px,3.6vw,46px);margin:8px 0 10px}
+.hero p{margin:0;color:var(--soft);font-size:17px}
+.side{background:var(--card);border-radius:10px;padding:16px 18px;box-shadow:0 1px 2px rgba(11,16,38,.06)}
+.side h2{font-size:24px;text-transform:uppercase;padding-bottom:10px;border-bottom:3px solid var(--blue)}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{border-bottom:1px solid var(--line)}
+.side li:last-child{border:0}
+.side a{display:block;text-decoration:none;padding:12px 0}
+.side a:hover h3{color:var(--blue)}
+.side h3{font-family:Inter,sans-serif;font-size:15.5px;font-weight:700;line-height:1.35;margin-top:4px}
+.chip{display:inline-block;font-size:12px;font-weight:700;color:#fff;padding:3px 8px;border-radius:3px;letter-spacing:.01em}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.th{position:relative;display:grid;place-items:center;overflow:hidden;color:#fff;background:var(--c,#1f5bff)}
+.th img{width:100%;height:100%;object-fit:contain;background:#0b0b0b}
+.th .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.22),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.35))}
+.th .ln{position:absolute;inset:12% 8%;border:2px solid rgba(255,255,255,.18);border-radius:4px}
+.th .ln::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.18)}
+.th .ln::after{content:"";position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:2px solid rgba(255,255,255,.18);border-radius:50%;transform:translate(-50%,-50%)}
+.th .lb{position:relative;font:900 clamp(26px,5vw,64px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;text-align:center;padding:0 12px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.grid-h{display:flex;align-items:center;justify-content:space-between;margin:34px 0 14px;gap:10px}
+.grid-h h2{font-size:30px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cd{background:var(--card);border-radius:10px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(11,16,38,.06);transition:transform .15s}
+.cd:hover{transform:translateY(-2px)}
+.cd:hover h3{color:var(--blue)}
+.cd .th{aspect-ratio:16/9}
+.cd .th .lb{font-size:34px}
+.cd .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cd h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.35}
+.cd p{margin:0;color:var(--soft);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.empty{background:var(--card);border-radius:10px;padding:28px;color:var(--soft);text-align:center}
+@media(max-width:900px){.lead{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero .th{aspect-ratio:16/10}}
 </style>
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div class="top">
-      <div class="ttl"><img class="crest" src="img/logo.webp" alt="Logo ZONA 14 Global" width="400" height="400"><h1><span data-it="Il calcio visto da" data-en="Football seen from">Il calcio visto da</span>ZONA 14</h1></div>
-      <div>
-        <p data-it="Notizie, interviste, podcast e documentari. Una sola squadra, due voci: Z14 per l'Italia, Z14 GLOBAL per il mondo." data-en="News, interviews, podcasts and documentaries. One team, two voices: Z14 for Italy, Z14 GLOBAL for the world.">Notizie, interviste, podcast e documentari. Una sola squadra, due voci: Z14 per l'Italia, Z14 GLOBAL per il mondo.</p>
-        <div class="cta">
-          <a class="btn p" href="#notizie" data-it="Leggi le notizie" data-en="Read the news">Leggi le notizie</a>
-          <a class="btn g" href="#account" data-it="Seguici" data-en="Follow us">Seguici</a>
-        </div>
-      </div>
-    </div>
-    <div class="pitch">
-      <svg viewBox="0 0 1050 520" role="img" aria-label="Campo da calcio diviso in 18 zone, con la zona 14 evidenziata davanti all'area di rigore">
-        <defs>
-          <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a2c"/><stop offset="1" stop-color="#0a2a20"/></linearGradient>
-          <radialGradient id="lit" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#4f82ff"/><stop offset="1" stop-color="#1f5bff"/></radialGradient>
-        </defs>
-        <rect x="0" y="0" width="1050" height="520" rx="10" fill="url(#grass)"/>
-        <g id="stripes"></g>
-        <rect class="z14" x="700" y="173" width="175" height="174" fill="url(#lit)" opacity=".9"/>
-        <g fill="none" stroke="#e8f0ff" stroke-opacity=".75" stroke-width="3">
-          <rect x="20" y="20" width="1010" height="480"/>
-          <line x1="525" y1="20" x2="525" y2="500"/>
-          <circle cx="525" cy="260" r="62"/>
-          <rect x="20" y="142" width="150" height="236"/><rect x="20" y="206" width="52" height="108"/>
-          <rect x="880" y="142" width="150" height="236"/><rect x="978" y="206" width="52" height="108"/>
-          <path d="M170 215a62 62 0 0 1 0 90M880 215a62 62 0 0 0 0 90"/>
-        </g>
-        <g stroke="#e8f0ff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="6 8">
-          <line x1="190" y1="20" x2="190" y2="500"/><line x1="357" y1="20" x2="357" y2="500"/><line x1="525" y1="20" x2="525" y2="500"/>
-          <line x1="700" y1="20" x2="700" y2="500"/><line x1="875" y1="20" x2="875" y2="500"/>
-          <line x1="20" y1="173" x2="1030" y2="173"/><line x1="20" y1="347" x2="1030" y2="347"/>
-        </g>
-        <g id="nums" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" text-anchor="middle"></g>
-        <path d="M410 420 C520 400 620 260 715 205" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-        <circle cx="725" cy="200" r="11" fill="#fff"/><circle cx="728" cy="197" r="4" fill="#0a1236"/>
-      </svg>
-    </div>
-    <div class="cap">
-      <span data-it="La zona 14 è lo spazio davanti all'area: dove nascono le giocate decisive." data-en="Zone 14 is the space just outside the box: where decisive plays are born.">La zona 14 è lo spazio davanti all'area: dove nascono le giocate decisive.</span>
-      <strong data-it="Noi raccontiamo da lì." data-en="That's where we tell it from.">Noi raccontiamo da lì.</strong>
-    </div>
-  </div>
-</header>
+<main class="wrap" id="home">
+  <div class="lead"><div id="hero"></div><aside class="side"><h2 data-it="Le più recenti" data-en="Latest">Latest</h2><ol id="latest"></ol></aside></div>
+  <div class="grid-h"><h2 id="gridt">News</h2></div>
+  <div class="grid" id="grid"></div>
+</main>
 
 <style>
-.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.sec-h h2{font-size:clamp(36px,5vw,52px);text-transform:uppercase}
-.sec-h p{margin:0;color:var(--soft);max-width:52ch}
-.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.fmt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
-.fmt svg{width:96px;height:96px;border-radius:12px;background:var(--navy)}
-.fmt h3{font-size:30px;text-transform:uppercase}
-.fmt .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);margin:2px 0 6px}
-.fmt p{margin:0;color:var(--soft)}
-@media(max-width:760px){.fmts{grid-template-columns:1fr}}
-@media(max-width:420px){.fmt{grid-template-columns:1fr}}
+.reader{position:fixed;inset:0;z-index:40;background:var(--page);overflow-y:auto;display:none}
+.reader.on{display:block}
+.rbar{position:sticky;top:0;background:var(--navy);color:#fff;z-index:2}
+.rbar .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.rbar button,.rbar a{background:none;border:1px solid #2a356b;color:#fff;border-radius:999px;min-height:42px;padding:0 16px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.rbar .sh{margin-left:auto}
+.art{max-width:780px;margin:0 auto;padding:26px max(4vw,16px) 60px}
+.art h1{font-size:clamp(34px,5vw,52px);margin:12px 0 12px}
+.art .dek{font-size:19px;color:#2b3250;margin:0 0 18px;font-weight:500}
+.art .th{aspect-ratio:16/8;border-radius:10px;margin-bottom:22px}
+.art .bd p{font-size:18px;line-height:1.7;margin:0 0 18px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:10px}
+.gal img{flex:0 0 min(340px,80%);width:min(340px,80%);height:auto;aspect-ratio:4/5;border-radius:10px;scroll-snap-align:start;object-fit:cover}
+.gal-c{display:flex;gap:8px;margin-bottom:22px}
+.gal-c button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+.gal-c button:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.more{border-top:3px solid var(--blue);margin-top:34px;padding-top:12px}
+.more h2{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.more a{display:block;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+.more a:hover{color:var(--blue)}
 </style>
-<section class="band" id="formati">
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Article">
+  <div class="rbar"><div class="wrap"><button id="back" data-it="← Notizie" data-en="← News">← News</button><button class="sh" id="share" data-it="Copia link" data-en="Copy link">Copy link</button></div></div>
+  <article class="art" id="art"></article>
+</div>
+
+<style>
+.apex{background:#f6f6f4;border-top:4px solid #e10600}
+.apex .wrap{padding-block:34px 40px}
+.apx-h{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.apx-h img{width:min(260px,60vw);height:auto}
+.apx-h p{margin:0;color:#444;max-width:52ch}
+.apx-h a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:700;text-decoration:none}
+.apx-h a:hover{background:#e10600}
+.apx-fm{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.apx-fm span{font-size:13px;font-weight:700;border:1px solid #ddd;border-radius:999px;padding:6px 12px;background:#fff}
+</style>
+<section class="apex" id="apex">
   <div class="wrap">
-    <div class="sec-h">
-      <h2 data-it="I nostri format" data-en="Our shows">I nostri format</h2>
-      <p data-it="Oltre i risultati, dentro il gioco." data-en="Beyond the results, inside the game.">Oltre i risultati, dentro il gioco.</p>
+    <div class="apx-h">
+      <img src="img/apex-logo.webp" alt="APEX Motorsport" width="900" height="222">
+      <p data-it="F1 e motorsport: notizie, pagelle e analisi, con un occhio speciale per la Ferrari e per Kimi Antonelli." data-en="F1 and motorsport: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.">F1 and motorsport: news, ratings and analysis, with a special eye on Ferrari and Kimi Antonelli.</p>
+      <a href="https://www.tiktok.com/@apex.motosports" target="_blank" rel="noopener">TikTok @apex.motosports</a>
     </div>
-    <div class="fmts">
-      <article class="fmt">
-        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="38" y="18" width="20" height="38" rx="10" fill="#1f5bff"/><path d="M28 46a20 20 0 0 0 40 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M48 66v12M36 78h24" stroke="#fff" stroke-width="4"/></svg>
-        <div><span class="tag">Z14 GLOBAL · EN</span><h3>Z14 Global Podcast</h3>
-        <p data-it="Il podcast internazionale condotto da Alex Rowan. Circa 30 minuti in 16:9, anche su Spotify e in clip su TikTok." data-en="Our international podcast hosted by Alex Rowan. About 30 minutes in 16:9, also on Spotify and as TikTok clips.">Il podcast internazionale condotto da Alex Rowan. Circa 30 minuti in 16:9, anche su Spotify e in clip su TikTok.</p></div>
-      </article>
-      <article class="fmt">
-        <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="40" r="16" fill="#1f5bff"/><path d="M20 82c4-16 16-24 28-24s24 8 28 24" fill="#fff"/></svg>
-        <div><span class="tag" data-it="Z14 · Storie" data-en="Z14 · Stories">Z14 · Storie</span><h3 data-it="Le storie di Alex" data-en="Alex's stories">Le storie di Alex</h3>
-        <p data-it="Carriere raccontate dall'inizio alla fine, in stile intervista." data-en="Careers told from start to finish, interview style.">Carriere raccontate dall'inizio alla fine, in stile intervista.</p></div>
-      </article>
-      <article class="fmt">
-        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="12" width="36" height="72" rx="6" fill="none" stroke="#fff" stroke-width="4"/><path d="M42 36l16 12-16 12z" fill="#1f5bff"/></svg>
-        <div><span class="tag">Player Stories · 9:16</span><h3>Player Stories</h3>
-        <p data-it="Mini-documentari verticali sui calciatori." data-en="Vertical mini-documentaries on footballers.">Mini-documentari verticali sui calciatori.</p></div>
-      </article>
-      <article class="fmt">
-        <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="34" cy="44" r="14" fill="#fff"/><circle cx="62" cy="44" r="14" fill="#1f5bff"/><path d="M16 80c3-10 10-16 18-16s15 6 18 16M44 80c3-10 10-16 18-16s15 6 18 16" fill="none" stroke="#fff" stroke-width="4"/></svg>
-        <div><span class="tag">Z14 · IT</span><h3 data-it="Podcast italiano" data-en="Italian podcast">Podcast italiano</h3>
-        <p data-it="Due voci, un tema a puntata. In arrivo lo speciale di un'ora sulla Lazio." data-en="Two hosts, one topic per episode. Coming soon: a one-hour special on Lazio.">Due voci, un tema a puntata. In arrivo lo speciale di un'ora sulla Lazio.</p></div>
-      </article>
-    </div>
+    <div class="grid" id="apexgrid"></div>
+    <div class="apx-fm"><span>Beyond the Grid · 9:16</span><span data-it="Pagelle F1 2026" data-en="F1 2026 ratings">F1 2026 ratings</span><span>Ferrari &amp; Antonelli</span></div>
   </div>
 </section>
 
 <style>
-.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.nw{border-top:4px solid var(--blue);padding-top:14px}
-.nw .d{font-size:14px;color:var(--soft);font-weight:500}
-.nw h3{font-size:28px;margin:6px 0 8px}
-.nw p{margin:0;color:var(--soft)}
-.nw.lead{grid-column:1/-1;max-width:980px}
-.gal-w{margin-top:18px}
-.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.gal img{flex:0 0 min(340px,80%);width:min(340px,80%);height:auto;aspect-ratio:4/5;border-radius:12px;scroll-snap-align:start;margin:0;object-fit:cover}
-.gal-c{display:flex;gap:8px;margin-top:8px}
-.gal-c button{width:46px;height:46px;border-radius:50%;border:1px solid #3a4680;background:none;color:#fff;font-size:20px;cursor:pointer}
-.gal-c button:hover,.gal-c button:focus-visible{background:var(--blue);border-color:var(--blue)}
-.nw.lead h3{font-size:clamp(32px,4vw,46px)}
-.nw.lead>p{font-size:18px;color:var(--ink)}
-.nw details{margin-top:14px}
-.nw summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;list-style:none}
-.nw summary::-webkit-details-marker{display:none}
-.nw details[open] summary{background:none;border:1px solid #3a4680}
-.nw details p{margin-top:14px;font-size:17px;line-height:1.65;color:var(--ink)}
-.nw>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px}
-@media(max-width:900px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.news{grid-template-columns:1fr}}
+.net{background:var(--navy);color:#fff}
+.net .wrap{padding-block:34px}
+.net h2{font-size:30px;text-transform:uppercase;margin-bottom:16px}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ac{border:1px solid #1c2550;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.ac h3{font-size:30px;text-transform:uppercase}
+.ac p{margin:0;color:#c3cbf0;font-size:14.5px}
+.ac .soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.ac .soc a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);text-decoration:none;font-size:14px;font-weight:600}
+.ac .soc a:hover{background:#fff;color:var(--navy)}
+.fmts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fmts span{font-size:13px;font-weight:600;color:#c9d2ff;border:1px solid #2a356b;border-radius:999px;padding:6px 12px}
+footer{background:#04060f;color:#8a93bd;font-size:14px}
+footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{color:#c9d2ff}
+footer .mail{color:#fff;font-weight:600}
+@media(max-width:900px){.acc{grid-template-columns:1fr}}
 </style>
-<section class="band" id="notizie">
+<section class="net" id="account">
   <div class="wrap">
-    <div class="sec-h">
-      <h2 data-it="Notizie" data-en="News">Notizie</h2>
-      <p data-it="Breaking news, interviste e aggiornamenti dalla redazione." data-en="Breaking news, interviews and updates from the newsroom.">Breaking news, interviste e aggiornamenti dalla redazione.</p>
-    </div>
-    <div class="news" id="news"></div>
-  </div>
-</section>
-
-<style>
-.apex{background:#f4f4f2;color:#0b0b0b}
-.apex .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
-.apex .logo-x{width:min(420px,100%);height:auto;display:block;margin-bottom:18px}
-.apex h2{font:900 clamp(34px,4.6vw,50px)/1.05 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0 0 10px;font-style:italic}
-.apex p{margin:0 0 14px;color:#3b3b3b;max-width:56ch}
-.apex .note{font-size:14px;color:#6b6b6b}
-.ax{display:grid;gap:14px}
-.axc{background:#fff;border:1px solid #e3e3df;border-left:5px solid #e10600;border-radius:10px;padding:18px 20px}
-.axc .k{font-size:13px;font-weight:700;color:#e10600}
-.axc h3{font:900 26px/1.05 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:4px 0 6px;font-style:italic;color:#0b0b0b}
-.axc p{margin:0;font-size:15px}
-.axs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.axs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:700;text-decoration:none}
-.axs a:hover,.axs a:focus-visible{background:#e10600}
-.axn{grid-column:1/-1;margin-top:18px}
-.apex .nw{border-top-color:#e10600}
-.apex .nw .d,.apex .nw p{color:#4a4a4a}
-.apex .nw h3{color:#0b0b0b}
-.apex .nw.lead>p,.apex .nw details p{color:#1a1a1a}
-.apex .nw summary{background:#e10600}
-.apex .nw details[open] summary{background:none;border-color:#bbb;color:#0b0b0b}
-.apex .gal-c button{border-color:#bbb;color:#0b0b0b}
-.apex .gal-c button:hover,.apex .gal-c button:focus-visible{background:#e10600;border-color:#e10600;color:#fff}
-@media(max-width:760px){.apex .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band apex" id="apex">
-  <div class="wrap">
-    <div>
-      <img class="logo-x" src="img/apex-logo.webp" alt="APEX Motorsport" width="900" height="222">
-      <h2 data-it="Il motorsport, dentro la curva" data-en="Motorsport, from the apex">Motorsport, from the apex</h2>
-      <p data-it="APEX è il nostro brand dedicato ai motori: Formula 1, pagelle, storie e analisi, con un occhio speciale per la Ferrari e per Kimi Antonelli." data-en="APEX is our motorsport brand: Formula 1 news, ratings, stories and analysis, with a special eye on Ferrari and Kimi Antonelli.">APEX is our motorsport brand: Formula 1 news, ratings, stories and analysis, with a special eye on Ferrari and Kimi Antonelli.</p>
-      <p class="note" data-it="Parte del network ZONA 14. Contenuti principalmente in italiano." data-en="Part of the ZONA 14 network. Content mainly in Italian.">Part of the ZONA 14 network. Content mainly in Italian.</p>
-      <div class="axs"><a href="https://www.tiktok.com/@apex.motosports" target="_blank" rel="noopener">TikTok @apex.motosports</a></div>
-    </div>
-    <div class="ax">
-      <article class="axc"><span class="k" data-it="Serie · 9:16" data-en="Series · 9:16">Series · 9:16</span><h3>Beyond the Grid</h3>
-        <p data-it="Mini-documentari verticali sui piloti, con voce narrante. Episodio 001: Rafael Câmara." data-en="Vertical mini-documentaries on drivers, with narration. Episode 001: Rafael Câmara.">Vertical mini-documentaries on drivers, with narration. Episode 001: Rafael Câmara.</p></article>
-      <article class="axc"><span class="k" data-it="Formula 1 · Stagione 2026" data-en="Formula 1 · 2026 season">Formula 1 · 2026 season</span><h3 data-it="Pagelle di fine stagione" data-en="End-of-season ratings">End-of-season ratings</h3>
-        <p data-it="Il voto a ogni team e ogni pilota della stagione 2026." data-en="A rating for every team and driver of the 2026 season.">A rating for every team and driver of the 2026 season.</p></article>
-      <article class="axc"><span class="k" data-it="Focus" data-en="Focus">Focus</span><h3>Ferrari &amp; Antonelli</h3>
-        <p data-it="News e analisi sulla Rossa e sul talento italiano della Mercedes." data-en="News and analysis on Ferrari and Mercedes' Italian talent.">News and analysis on Ferrari and Mercedes' Italian talent.</p></article>
-    </div>
-    <div class="news axn" id="apexnews"></div>
-  </div>
-</section>
-
-<style>
-.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{border-radius:16px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px}
-.card.it{background:var(--blue);color:#fff}
-.card.gl{background:var(--deep);color:#fff;border:1px solid #1c2550}
-.card h3{font-size:clamp(40px,5vw,56px);text-transform:uppercase}
-.card p{margin:0;opacity:.9}
-.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
-.soc a{display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:0 16px;font-size:15px;font-weight:600;text-decoration:none}
-.soc a:hover,.soc a:focus-visible{background:#fff;color:var(--navy)}
-@media(max-width:760px){.acc{grid-template-columns:1fr}}
-</style>
-<section class="band" id="account">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2 data-it="Due account, una squadra" data-en="Two accounts, one team">Due account, una squadra</h2>
-      <p data-it="Scegli la lingua in cui vuoi seguire il calcio." data-en="Pick the language you want your football in.">Scegli la lingua in cui vuoi seguire il calcio.</p>
-    </div>
+    <h2 data-it="Il network ZONA 14" data-en="The ZONA 14 network">The ZONA 14 network</h2>
     <div class="acc">
-      <div class="card it">
-        <h3>Z14</h3>
-        <p data-it="L'account italiano: breaking news, interviste, analisi e podcast in italiano. Il più giovane della famiglia, sta crescendo con voi." data-en="The Italian account: breaking news, interviews, analysis and podcasts in Italian. The youngest of the family, growing with you.">L'account italiano: breaking news, interviste, analisi e podcast in italiano. Il più giovane della famiglia, sta crescendo con voi.</p>
-        <div class="soc"><a href="https://www.tiktok.com/@balloraitaly" target="_blank" rel="noopener">TikTok @balloraitaly</a></div>
-      </div>
-      <div class="card gl">
-        <h3>Z14 Global</h3>
-        <p data-it="La versione internazionale in inglese: notizie dal mondo del calcio, il podcast con Alex Rowan e le storie dei giocatori." data-en="The international edition in English: football news from around the world, the podcast with Alex Rowan and player stories.">La versione internazionale in inglese: notizie dal mondo del calcio, il podcast con Alex Rowan e le storie dei giocatori.</p>
-        <div class="soc"><a href="https://www.instagram.com/zona14.global" target="_blank" rel="noopener">Instagram @zona14.global</a><a href="https://www.tiktok.com/@ballorafootball" target="_blank" rel="noopener">TikTok @ballorafootball</a></div>
-      </div>
+      <div class="ac"><h3>Z14 Global</h3><p data-it="Notizie dal mondo del calcio in inglese, il podcast con Alex Rowan e le storie dei giocatori." data-en="World football news in English, the podcast with Alex Rowan and player stories.">World football news in English, the podcast with Alex Rowan and player stories.</p><div class="soc"><a href="https://www.instagram.com/zona14.global" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ballorafootball" target="_blank" rel="noopener">TikTok</a></div></div>
+      <div class="ac"><h3>Z14 Italia</h3><p data-it="Breaking news, interviste, analisi e podcast in italiano." data-en="Breaking news, interviews, analysis and podcasts in Italian.">Breaking news, interviews, analysis and podcasts in Italian.</p><div class="soc"><a href="https://www.tiktok.com/@balloraitaly" target="_blank" rel="noopener">TikTok</a></div></div>
+      <div class="ac"><h3>APEX</h3><p data-it="Il motorsport in italiano: F1, pagelle e storie dei piloti." data-en="Motorsport in Italian: F1, ratings and driver stories.">Motorsport in Italian: F1, ratings and driver stories.</p><div class="soc"><a href="https://www.tiktok.com/@apex.motosports" target="_blank" rel="noopener">TikTok</a></div></div>
     </div>
+    <div class="fmts"><span>Z14 Global Podcast</span><span>Player Stories</span><span data-it="Le storie di Alex" data-en="Alex's stories">Alex's stories</span><span data-it="Podcast italiano" data-en="Italian podcast">Italian podcast</span><span>Beyond the Grid</span></div>
   </div>
 </section>
-
-<style>
-.foot{background:var(--deep);color:#c9d2ff}
-.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
-.foot h2{color:#fff;font-size:clamp(36px,5vw,52px);text-transform:uppercase}
-.foot p{margin:8px 0 0}
-.foot form{display:flex;gap:8px;flex-wrap:wrap}
-.foot input{flex:1 1 200px;font:16px Inter,sans-serif;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid #3a4680;background:#0e1430;color:#fff}
-.foot input:focus-visible{outline:2px solid var(--sky)}
-.foot .mail{color:#fff;font-weight:600;font-size:17px;overflow-wrap:anywhere}
-.legal{grid-column:1/-1;border-top:1px solid #1c2550;padding-top:18px;font-size:13px;color:#7f8ac0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
-</style>
-<footer class="band foot" id="contatti">
-  <div class="wrap">
-    <div>
-      <h2 data-it="Collabora con noi" data-en="Work with us">Collabora con noi</h2>
-      <p data-it="Interviste, partnership, proposte di storie: scrivici." data-en="Interviews, partnerships, story ideas: get in touch.">Interviste, partnership, proposte di storie: scrivici.</p>
-    </div>
-    <div>
-      <a class="btn p" href="mailto:footballballora@gmail.com" data-it="Scrivici" data-en="Email us">Scrivici</a>
-      <p class="mail">footballballora@gmail.com</p>
-    </div>
-    <div class="legal"><span>© 2026 ZONA 14 · Z14 · Z14 GLOBAL · zone14global.it</span><a href="privacy.html" data-it="Privacy e cookie" data-en="Privacy &amp; cookies">Privacy &amp; cookies</a><span data-it="Oltre i risultati, dentro il gioco." data-en="Beyond the results, inside the game.">Oltre i risultati, dentro il gioco.</span></div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <span>© 2026 ZONA 14 · Z14 · Z14 GLOBAL · APEX</span>
+  <span data-it="Contatti:" data-en="Contact:">Contact:</span> <a class="mail" href="mailto:footballballora@gmail.com">footballballora@gmail.com</a>
+  <a href="privacy.html" data-it="Privacy e cookie" data-en="Privacy &amp; cookies">Privacy &amp; cookies</a>
+</div></footer>
 
 <script>
 {
@@ -494,41 +384,80 @@ const news=[
      "Next up is the Champions League: Club Brugge visit the Maradona. De Bruyne is expected to be available, Neres is not."]}
 ];
 
-let lang="en";
+let lang="en",cat="all";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderNews(){
-  const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="it"?"it-IT":"en-GB",{day:"numeric",month:"long",year:"numeric"});
-  const it=lang==="it";
-  const draw=(list,el)=>{document.getElementById(el).innerHTML=list.map((n,i)=>{
-    const body=(it?n.b:(n.ben||n.b))||[];
-    const gal=n.gal?`<div class="gal-w"><div class="gal" tabindex="0" aria-label="${esc(n.galAlt||"")}">${n.gal.map((g,k)=>`<img src="${esc(g)}" alt="${esc((n.galAlt||"")+" "+(k+1)+"/"+n.gal.length)}" width="1080" height="1350" loading="${k<2?"eager":"lazy"}">`).join("")}</div><div class="gal-c"><button type="button" class="gp" aria-label="Slide precedente">←</button><button type="button" class="gn" aria-label="Slide successiva">→</button></div></div>`:"";
-    return `<article class="nw${i===0?" lead":""}">${n.img?`<img src="${esc(n.img)}" alt="">`:""}<div class="d">${esc(n.tag||"")}${n.tag?" · ":""}${esc(fmt(n.d))}</div><h3>${esc(it?n.t:(n.en||n.t))}</h3><p>${esc(it?n.p:(n.pen||n.p))}</p>${gal}${body.length?`<details><summary>${it?"Leggi tutto":"Read more"}</summary>${body.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`:""}</article>`;
-  }).join("");};
-  draw(news,"news");draw(apexNews,"apexnews");
-  document.querySelectorAll(".gal-w").forEach(w=>{const g=w.querySelector(".gal");const mv=d=>g.scrollBy({left:d*g.clientWidth*0.85,behavior:"smooth"});w.querySelector(".gp").onclick=()=>mv(-1);w.querySelector(".gn").onclick=()=>mv(1);g.onkeydown=e=>{if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1)}});
+const CATS=[
+ {k:"all",it:"Home",en:"Home"},
+ {k:"serie-a",it:"Serie A",en:"Serie A",c:"#1f5bff",lb:"Serie A"},
+ {k:"premier",it:"Premier League",en:"Premier League",c:"#5a1bb5",lb:"Premier"},
+ {k:"champions",it:"Champions League",en:"Champions League",c:"#0a1f66",lb:"Champions"},
+ {k:"mercato",it:"Calciomercato",en:"Transfers",c:"#e26a00",lb:"Mercato"},
+ {k:"coppe",it:"Coppe",en:"Cups",c:"#0f7a4a",lb:"Cup"},
+ {k:"altri",it:"Altri campionati",en:"World football",c:"#0d6c8a",lb:"Football"},
+ {k:"f1",it:"F1 · APEX",en:"F1 · APEX",c:"#e10600",lb:"F1"}];
+const catOf=n=>{const t=(n.tag||"").toLowerCase();
+ if(n._apex||/^f1|motorsport|formula/.test(t))return"f1";
+ if(/mercato|transfer/.test(t))return"mercato";
+ if(/champions|europa|conference/.test(t))return"champions";
+ if(/^serie a/.test(t))return"serie-a";
+ if(/premier|man utd|chelsea|arsenal|liverpool/.test(t))return"premier";
+ if(/cup|coppa/.test(t))return"coppe";
+ return"altri"};
+const C=k=>CATS.find(x=>x.k===k)||CATS[6];
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+const all=[...news.map(n=>({...n})),...apexNews.map(n=>({...n,_apex:1}))];
+all.forEach(n=>{n.cat=catOf(n);n.id="a-"+n.d+"-"+slug(n.en||n.t)});
+const byDate=(a,b)=>b.d.localeCompare(a.d);
+const T=n=>lang==="it"?n.t:(n.en||n.t),P=n=>lang==="it"?n.p:(n.pen||n.p),B=n=>(lang==="it"?n.b:(n.ben||n.b))||[];
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(lang==="it"?"it-IT":"en-GB",{day:"numeric",month:"long"});
+const chip=n=>{const c=C(n.cat);return `<span class="chip" style="background:${c.c}">${esc(n.tag?n.tag.split("·")[0].trim():c.lb)}</span>`};
+const thumb=n=>{const c=C(n.cat);const img=n.img||(n.gal&&n.gal[0]);
+ return `<div class="th" style="--c:${c.c}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="bg"></div><div class="ln"></div><div class="lb">${esc((n.tag||c.lb).split("·").pop().trim())}</div>`}</div>`};
+const card=n=>`<a class="cd" href="#${n.id}">${thumb(n)}<div class="tx"><div class="meta">${chip(n)}<span>${esc(fmt(n.d))}</span></div><h3>${esc(T(n))}</h3><p>${esc(P(n))}</p></div></a>`;
+function drawSecs(){document.getElementById("secs").innerHTML=CATS.map(c=>`<a href="#${c.k==="all"?"":"s-"+c.k}" class="${c.k==="f1"?"f1":""}" aria-current="${cat===c.k}">${esc(c[lang])}</a>`).join("")}
+function render(){
+ drawSecs();
+ const foot=all.filter(n=>!n._apex).sort(byDate);
+ document.getElementById("tick").innerHTML=foot.slice(0,8).map(n=>`<a href="#${n.id}">${esc(T(n))}</a>`).join("");
+ let list=(cat==="all"?foot:all.filter(n=>n.cat===cat)).slice().sort(byDate);
+ const h=list[0];
+ document.getElementById("hero").innerHTML=h?`<a class="hero" href="#${h.id}">${thumb(h)}<div class="tx"><div class="meta">${chip(h)}<span>${esc(fmt(h.d))}</span></div><h1>${esc(T(h))}</h1><p>${esc(P(h))}</p></div></a>`:`<div class="empty">${lang==="it"?"Nessuna notizia in questa sezione per ora.":"No stories in this section yet."}</div>`;
+ document.getElementById("latest").innerHTML=list.slice(1,7).map(n=>`<li><a href="#${n.id}"><div class="meta">${chip(n)}<span>${esc(fmt(n.d))}</span></div><h3>${esc(T(n))}</h3></a></li>`).join("");
+ document.getElementById("gridt").textContent=cat==="all"?(lang==="it"?"Ultime notizie":"Latest news"):C(cat)[lang];
+ document.getElementById("grid").innerHTML=list.slice(7).map(card).join("")||"";
+ document.getElementById("apexgrid").innerHTML=all.filter(n=>n._apex).sort(byDate).slice(0,6).map(card).join("");
 }
+function openArt(id){
+ const n=all.find(x=>x.id===id);if(!n)return false;
+ const gal=n.gal?`<div class="gal" tabindex="0">${n.gal.map((g,k)=>`<img src="${esc(g)}" alt="${esc((n.galAlt||"")+" "+(k+1)+"/"+n.gal.length)}" width="1080" height="1350" loading="${k<2?"eager":"lazy"}">`).join("")}</div><div class="gal-c"><button type="button" class="gp" aria-label="Previous">←</button><button type="button" class="gn" aria-label="Next">→</button></div>`:thumb(n);
+ const more=all.filter(x=>x.id!==id&&x.cat===n.cat).sort(byDate).slice(0,4);
+ document.getElementById("art").innerHTML=`<div class="meta">${chip(n)}<span>${esc(n.tag||"")}</span><span>· ${esc(fmt(n.d))}</span></div><h1>${esc(T(n))}</h1><p class="dek">${esc(P(n))}</p>${gal}<div class="bd">${B(n).map(p=>`<p>${esc(p)}</p>`).join("")}</div>${more.length?`<div class="more"><h2>${lang==="it"?"Leggi anche":"Read next"}</h2>${more.map(m=>`<a href="#${m.id}">${esc(T(m))}</a>`).join("")}</div>`:""}`;
+ const g=document.querySelector("#art .gal");if(g){const mv=d=>g.scrollBy({left:d*g.clientWidth*.85,behavior:"smooth"});document.querySelector("#art .gp").onclick=()=>mv(-1);document.querySelector("#art .gn").onclick=()=>mv(1)}
+ const r=document.getElementById("reader");r.classList.add("on");r.scrollTop=0;document.body.style.overflow="hidden";document.title=T(n)+" · ZONA 14";return true}
+function closeArt(){document.getElementById("reader").classList.remove("on");document.body.style.overflow="";document.title="ZONA 14"}
+function route(){const h=location.hash.slice(1);
+ if(h.startsWith("a-")){if(openArt(h))return}
+ closeArt();
+ if(h.startsWith("s-")){cat=h.slice(2);render();if(cat==="f1")document.getElementById("apex").scrollIntoView();else window.scrollTo(0,0)}
+ else if(h===""||h==="home"){cat="all";render()}
+ else{if(cat!=="all"){cat="all";render()}}
+}
+document.getElementById("back").onclick=()=>{if(history.length>1&&document.referrer.includes(location.host))history.back();else location.hash=cat==="all"?"":"s-"+cat};
+document.getElementById("share").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent=lang==="it"?"Link copiato ✓":"Link copied ✓"}catch(x){b.textContent=location.href}setTimeout(()=>{b.textContent=b.dataset[lang]},2500)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("reader").classList.contains("on"))document.getElementById("back").click()});
 function setLang(l){
-  lang=l;document.documentElement.lang=l==="it"?"it":"en";
-  document.querySelectorAll("[data-it]").forEach(el=>{el.textContent=el.dataset[l==="it"?"it":"en"]});
-  document.getElementById("l-it").setAttribute("aria-pressed",l==="it");
-  document.getElementById("l-en").setAttribute("aria-pressed",l==="en");
-  renderNews();
-  try{localStorage.setItem("z14lang2",l)}catch(e){}
+ lang=l;document.documentElement.lang=l;
+ document.querySelectorAll("[data-it]").forEach(el=>{el.textContent=el.dataset[l]});
+ document.getElementById("l-it").setAttribute("aria-pressed",l==="it");
+ document.getElementById("l-en").setAttribute("aria-pressed",l==="en");
+ render();if(location.hash.startsWith("#a-"))openArt(location.hash.slice(1));
+ try{localStorage.setItem("z14lang2",l)}catch(e){}
 }
 document.getElementById("l-it").onclick=()=>setLang("it");
 document.getElementById("l-en").onclick=()=>setLang("en");
-// pitch stripes and zone numbers
-const xs=[20,190,357,525,700,875,1030],ys=[20,173,347,500];
-let st="";for(let i=0;i<10;i++)st+=`<rect x="${20+i*101}" y="20" width="50.5" height="480" fill="#ffffff" opacity=".025"/>`;
-document.getElementById("stripes").innerHTML=st;
-let nm="";let z=1;
-for(let c=0;c<6;c++)for(let r=2;r>=0;r--){
-  const cx=(xs[c]+xs[c+1])/2,cy=(ys[r]+ys[r+1])/2,hot=z===14;
-  nm+=`<text x="${cx}" y="${cy+(hot?22:12)}" font-size="${hot?64:34}" fill="#fff" fill-opacity="${hot?1:.22}">${z}</text>`;z++;
-}
-document.getElementById("nums").innerHTML=nm;
+window.addEventListener("hashchange",route);
 let saved="en";try{saved=localStorage.getItem("z14lang2")||"en"}catch(e){}
-setLang(saved);
+setLang(saved);route();
 }
 </script>
 </body>
