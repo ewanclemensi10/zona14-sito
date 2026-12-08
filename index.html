@@ -649,10 +649,13 @@ function setLang(l){
 document.getElementById("l-it").onclick=()=>setLang("it");
 document.getElementById("l-en").onclick=()=>setLang("en");
 window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}});
 let saved="en";try{saved=localStorage.getItem("z14lang2")||"en"}catch(e){}
 const h0=location.hash.slice(1);if(h0.startsWith("s-")&&ALLC.some(c=>c.k===h0.slice(2)))cat=h0.slice(2);
 setLang(saved);route();
 }
 </script>
+<script>window.goatcounter={path:function(){return location.pathname+location.hash}}</script>
+<script data-goatcounter="https://zona14.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
