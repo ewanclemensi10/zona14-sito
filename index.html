@@ -503,7 +503,7 @@ function drawSecs(){
  const cur=w.querySelector("[aria-current=true]");w.scrollLeft=cur?Math.max(0,cur.offsetLeft-60):0;
 }
 function render(){
- const m=mode();document.body.classList.toggle("apx",m==="moto");
+ const m=mode();document.body.classList.toggle("apx",m==="moto");if(!document.getElementById("reader").classList.contains("on"))document.title=m==="moto"?"APEX · ZONA 14":"ZONA 14";
  drawSecs();
  const pool=all.filter(n=>m==="moto"?n._apex:!n._apex).sort(byDate);
  let list=(cat==="all"||cat==="apex")?pool:pool.filter(n=>n.cat===cat);
