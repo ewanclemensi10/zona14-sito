@@ -24,7 +24,7 @@ const home=Object.fromEntries(["front","hot","blocks","secs","tick","apexgrid"].
 
 /* 2. Copia i file statici. */
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT);
-const SKIP=new Set([OUT,".git",".github",".gitignore","build.mjs","README.md","netlify.toml","index.html","sitemap.xml","node_modules"]);
+const SKIP=new Set([OUT,".git",".github",".gitignore","build.mjs","README.md","redirects.json","netlify.toml","index.html","sitemap.xml","node_modules"]);
 for(const f of fs.readdirSync("."))if(!SKIP.has(f))fs.cpSync(f,path.join(OUT,f),{recursive:true});
 const write=(p,s)=>{const f=path.join(OUT,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
 
@@ -117,6 +117,12 @@ ${gal}
  write(canon.slice(1)+"index.html",page({l,title:l==="it"?"Tutte le notizie · THE 11":"All news · THE 11",desc:l==="it"?"Archivio di THE 11: tutte le notizie di calcio e motorsport, dalla più recente.":"THE 11 archive: every football and motorsport story, newest first.",canon,alt:(l==="it"?"":"/it")+"/news/",body:arch,cur:"",image:"/og.png"}));
  urls.push([canon,list[0].d]);
 }
+
+/* Articoli uniti ad altri: il vecchio indirizzo porta a quello rimasto (redirects.json: vecchio id -> nuovo id). */
+for(const [from,to] of Object.entries(JSON.parse(fs.readFileSync("redirects.json","utf8")))){
+ const n=list.find(x=>x.id==="a-"+to);if(!n){console.warn("Redirect senza articolo:",to);continue}
+ for(const l of ["en","it"]){setLang(l);const u=url(n);
+  write((l==="it"?"it/":"")+"news/"+from+"/index.html",`<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><title>${esc(T(n))}</title><link rel="canonical" href="${SITE+u}"><meta http-equiv="refresh" content="0;url=${u}"></head><body><a href="${u}">${esc(T(n))}</a></body></html>\n`)}}
 
 /* 6. Sitemap. */
 urls.unshift(["/",list[0].d]);for(const p of ["about","contact","privacy"])urls.push([`/${p}.html`]);
