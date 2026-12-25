@@ -30,9 +30,5 @@ jobs:
       name: github-pages
       url: ${{ steps.d.outputs.page_url }}
     steps:
-      # Se in Settings > Pages la Source è ancora "Deploy from a branch", GitHub pubblica anche
-      # la versione senza pagine articolo: si aspetta che finisca, così questa resta l'ultima.
-      # Con Source = "GitHub Actions" questa attesa si può togliere.
-      - run: sleep 75
       - id: d
         uses: actions/deploy-pages@v4
